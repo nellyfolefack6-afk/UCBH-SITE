@@ -1,0 +1,7 @@
+steps:
+  - name: gcr.io/cloud-builders/docker
+    env: ["DOCKER_BUILDKIT=1"]
+    args: ["build", "-f", "deploy/cloudrun/Dockerfile", "-t", "$_IMAGE", "."]
+images: ["$_IMAGE"]
+substitutions:
+  _IMAGE: northamerica-northeast2-docker.pkg.dev/PROJECT_ID/ucbh/ucbh-api:latest
