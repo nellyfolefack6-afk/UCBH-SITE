@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ClerkProvider } from "@clerk/react";
+import { API } from "../../lib/api";
+import { useLang } from "../../lib/i18n";
 
 const appearance = {
   variables: {
@@ -13,7 +15,6 @@ const appearance = {
   },
 };
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
 export default function ClerkAuthProvider({ children }) {
   const navigate = useNavigate();
@@ -24,19 +25,19 @@ export default function ClerkAuthProvider({ children }) {
     let cancelled = false;
     const load = async (attempt = 0) => {
       try {
-        const cfg = await (await fetch(`${BACKEND_URL}/api/clerk/config`)).json();
-        if (cfg.enabled) return cancelled || setConfig(cfg);
+        const cfg = await (await fetch(`${API}/clerk/config`, { signal: AbortSignal.timeout(6000) })).json();
+        if (cfg.enabled && cfg.publishable_key) return cancelled || setConfig(cfg);
       } catch {}
       if (cancelled) return;
-      if (attempt >= 20) return setUnavailable(true);
+      if (attempt >= 2) return setUnavailable(true);
       setTimeout(() => load(attempt + 1), 1500);
     };
     load();
     return () => { cancelled = true; };
   }, []);
 
-  if (unavailable) return <p style={{ padding: 24 }}>Sign-in is unavailable right now. Refresh the page to try again.</p>;
-  if (!config) return null;
+  if (unavailable) return <PrivateUnavailable />;
+  if (!config) return <div className="min-h-screen grid place-items-center text-slate-500" data-testid="private-loading">…</div>;
   return (
     <ClerkProvider
       publishableKey={config.publishable_key}
@@ -52,5 +53,21 @@ export default function ClerkAuthProvider({ children }) {
     >
       {children}
     </ClerkProvider>
+  );
+}
+
+function PrivateUnavailable() {
+  const { tr } = useLang();
+  return (
+    <div className="min-h-screen grid place-items-center bg-[#F7F4EC] px-6" data-testid="private-unavailable">
+      <div className="max-w-md text-center">
+        <h1 className="text-2xl font-extrabold text-[#1B2A4A]">{tr("Espace sécurisé momentanément indisponible", "Secure area temporarily unavailable")}</h1>
+        <p className="mt-3 text-slate-600">{tr("La connexion au serveur de La Centrale n'est pas possible pour l'instant. Aucune donnée n'est affichée. Réessayez dans quelques minutes.", "The La Centrale server cannot be reached right now. No data is shown. Please try again in a few minutes.")}</p>
+        <div className="mt-6 flex justify-center gap-3">
+          <button onClick={() => window.location.reload()} className="px-5 py-2.5 rounded-full bg-[#1B2A4A] text-white font-bold" data-testid="private-retry-btn">{tr("Réessayer", "Try again")}</button>
+          <Link to="/" className="px-5 py-2.5 rounded-full border border-[#1B2A4A] text-[#1B2A4A] font-bold" data-testid="private-home-link">{tr("Retour au site", "Back to the site")}</Link>
+        </div>
+      </div>
+    </div>
   );
 }

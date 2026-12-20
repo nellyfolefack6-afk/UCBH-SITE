@@ -59,3 +59,12 @@ export async function submitRequest(payload, ctx) {
   if (!res.ok) throw Object.assign(new Error(data.detail || "Erreur"), { response: { status: res.status, data } });
   return { ...data, waitlisted: false };
 }
+
+export async function formsAvailable() {
+  try {
+    if (CENTRALE_URL) return (await fetch(`${CENTRALE_URL}/api/public/requests/form`)).ok;
+    return (await api.get("/health")).data?.ok === true;
+  } catch {
+    return false;
+  }
+}

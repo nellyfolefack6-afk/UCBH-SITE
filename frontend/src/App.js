@@ -1,7 +1,8 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
 import { Toaster } from "./components/ui/sonner";
 import ClerkAuthProvider from "./components/auth/ClerkAuthProvider";
 import { LangProvider } from "./lib/i18n";
+import { ErrorBoundary } from "./components/site/ErrorBoundary";
 import Layout from "./components/site/Layout";
 import Home from "./pages/Home";
 import ServicePage, { ServicesIndex } from "./pages/ServicePage";
@@ -24,11 +25,13 @@ import { Donations, Team, Audit, Journal } from "./pages/admin/AdminMisc";
 import Dossiers from "./pages/admin/Dossiers";
 import DossierDetail from "./pages/admin/DossierDetail";
 
+const PrivateShell = () => <ClerkAuthProvider><Outlet /></ClerkAuthProvider>;
+
 export default function App() {
   return (
     <LangProvider>
       <BrowserRouter>
-        <ClerkAuthProvider>
+        <ErrorBoundary>
           <Routes>
             <Route element={<Layout />}>
               <Route path="/" element={<Home />} />
@@ -51,6 +54,7 @@ export default function App() {
               <Route path="/payment/cancel" element={<PaymentCancel />} />
               <Route path="*" element={<NotFound />} />
             </Route>
+            <Route element={<PrivateShell />}>
             <Route path="/sign-in/*" element={<SignInPage />} />
             <Route path="/sign-up/*" element={<SignUpPage />} />
             <Route path="/admin" element={<AdminLayout />}>
@@ -76,8 +80,9 @@ export default function App() {
               <Route path="equipe" element={<Team />} />
               <Route path="audit" element={<Audit />} />
             </Route>
+            </Route>
           </Routes>
-        </ClerkAuthProvider>
+        </ErrorBoundary>
       </BrowserRouter>
       <Toaster position="bottom-right" richColors />
     </LangProvider>

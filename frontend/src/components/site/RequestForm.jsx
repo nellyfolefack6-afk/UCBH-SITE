@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { CheckCircle2, Loader2 } from "lucide-react";
-import { errorMessage } from "../../lib/api";
-import { submitRequest, prefetchCentraleToken } from "../../lib/centrale";
+import { errorMessage, PHONE, EMAIL } from "../../lib/api";
+import { submitRequest, prefetchCentraleToken, formsAvailable } from "../../lib/centrale";
 import { useLang } from "../../lib/i18n";
 import { SERVICES } from "../../content/services";
 
@@ -35,11 +36,19 @@ export function SuccessCard({ title, text, onReset, testId = "form-success" }) {
 export function ConsentBox({ testId = "consent-checkbox", className = "" }) {
   const { tr } = useLang();
   useEffect(() => { prefetchCentraleToken(); }, []);
+  const { data: online } = useQuery({ queryKey: ["forms-available"], queryFn: formsAvailable, staleTime: 60_000, retry: 0 });
   return (
-    <label className={`flex items-start gap-3 text-sm text-slate-700 ${className}`}>
-      <input type="checkbox" required className="mt-1 w-4 h-4" data-testid={testId} />
-      <span>{tr("J'accepte que l'UCBH utilise ces renseignements uniquement pour répondre à ma demande.", "I agree that UCBH may use this information only to respond to my request.")}</span>
-    </label>
+    <>
+      {online === false && (
+        <p role="status" className={`rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 ${className}`} data-testid="form-unavailable-notice">
+          {tr(`Les formulaires en ligne sont temporairement indisponibles. Pour toute demande, appelez le ${PHONE} ou écrivez à ${EMAIL}.`, `Online forms are temporarily unavailable. For any request, call ${PHONE} or write to ${EMAIL}.`)}
+        </p>
+      )}
+      <label className={`flex items-start gap-3 text-sm text-slate-700 ${className}`}>
+        <input type="checkbox" required className="mt-1 w-4 h-4" data-testid={testId} />
+        <span>{tr("J'accepte que l'UCBH utilise ces renseignements uniquement pour répondre à ma demande.", "I agree that UCBH may use this information only to respond to my request.")}</span>
+      </label>
+    </>
   );
 }
 

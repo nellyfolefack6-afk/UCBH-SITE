@@ -2,11 +2,15 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarDays, MapPin, ArrowRight } from "lucide-react";
 import { api } from "../../lib/api";
+import FALLBACK from "../../content/workshops.fallback.json";
 import { useLang, formatDate } from "../../lib/i18n";
 import { Icon } from "./Icon";
 import { RegisterDialog } from "./RegisterDialog";
 
-export const useWorkshops = () => useQuery({ queryKey: ["workshops"], queryFn: async () => (await api.get("/workshops")).data });
+export const useWorkshops = () => {
+  const q = useQuery({ queryKey: ["workshops"], queryFn: async () => (await api.get("/workshops")).data });
+  return q.isError ? { ...q, data: FALLBACK, offline: true } : q;
+};
 
 export function WorkshopCard({ w, onRegister, featured }) {
   const { tr, pick, lang } = useLang();
@@ -46,12 +50,14 @@ export function WorkshopCard({ w, onRegister, featured }) {
 }
 
 export function WorkshopGrid({ limit }) {
-  const { data, isLoading } = useWorkshops();
+  const { data, isLoading, offline } = useWorkshops();
+  const { tr } = useLang();
   const [selected, setSelected] = useState(null);
   const list = limit ? (data || []).slice(0, limit) : data || [];
   if (isLoading) return <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{[1, 2, 3].map((i) => <div key={i} className="h-80 rounded-3xl bg-slate-100 animate-pulse" />)}</div>;
   return (
     <>
+      {offline && <p className="mb-6 rounded-xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-900" data-testid="workshops-offline-notice">{tr("Les prochaines dates s'afficheront dès que le service d'inscription sera de nouveau disponible. Appelez le (226) 985-8816 pour vous inscrire.", "Upcoming dates will appear as soon as registration is available again. Call (226) 985-8816 to register.")}</p>}
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-testid="workshop-grid">
         {list.map((w, i) => <WorkshopCard key={w.id} w={w} featured={i === 0} onRegister={setSelected} />)}
       </div>

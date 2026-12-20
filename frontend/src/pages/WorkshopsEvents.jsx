@@ -2,6 +2,7 @@ import { Gallery } from "../components/site/Gallery";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarDays, MapPin, Repeat, Leaf, Star } from "lucide-react";
 import { api } from "../lib/api";
+import EVENTS_FALLBACK from "../content/events.fallback.json";
 import { useLang, formatDate } from "../lib/i18n";
 import { PageHero } from "../components/site/PageBits";
 import { WorkshopGrid, useWorkshops } from "../components/site/Workshops";
@@ -22,7 +23,8 @@ const KIND_ICON = { recurrent: Repeat, saisonnier: Leaf, ponctuel: Star };
 
 export function EventsPage() {
   const { tr, pick, lang } = useLang();
-  const { data: events = [] } = useQuery({ queryKey: ["events"], queryFn: async () => (await api.get("/events")).data });
+  const eq = useQuery({ queryKey: ["events"], queryFn: async () => (await api.get("/events")).data });
+  const events = (eq.isError ? EVENTS_FALLBACK : eq.data) || [];
   const { data: workshops = [] } = useWorkshops();
   const dated = workshops.flatMap((w) => (w.sessions || []).map((s) => ({ ...s, w }))).sort((a, b) => a.starts_at.localeCompare(b.starts_at));
   const kindLabel = { recurrent: tr("Récurrent", "Recurring"), saisonnier: tr("Saisonnier", "Seasonal"), ponctuel: tr("Ponctuel", "One-time") };

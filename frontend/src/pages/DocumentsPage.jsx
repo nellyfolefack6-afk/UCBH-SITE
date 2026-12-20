@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { CheckSquare, ArrowRight } from "lucide-react";
 import { api } from "../lib/api";
+import FALLBACK from "../content/documents.fallback.json";
 import { useLang } from "../lib/i18n";
 import { serviceBySlug } from "../content/services";
 import { AXES } from "../content/teva";
@@ -9,7 +10,8 @@ import { Reveal, SectionHeading } from "../components/site/Reveal";
 
 export default function DocumentsPage() {
   const { t, tr, pick } = useLang();
-  const { data = [], isLoading } = useQuery({ queryKey: ["documents"], queryFn: async () => (await api.get("/documents")).data });
+  const q = useQuery({ queryKey: ["documents"], queryFn: async () => (await api.get("/documents")).data });
+  const { data = [], isLoading } = q.isError ? { data: FALLBACK } : q;
   return (
     <div className="container-x py-16 lg:py-24" data-testid="documents-page">
       <SectionHeading eyebrow={tr("Bien préparer sa rencontre", "Prepare your meeting")} title={tr("Les documents à préparer", "Documents to bring")}

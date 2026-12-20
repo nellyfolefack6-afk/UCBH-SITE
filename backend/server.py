@@ -115,6 +115,11 @@ async def declic_sessions():
     return _upcoming(await _public_sessions({"workshop_id": {"$in": ids}}))
 
 
+@api_router.get("/health")
+async def health():
+    return {"ok": True}
+
+
 @api_router.get("/workshops")
 async def public_workshops():
     workshops = await db.workshops.find({"active": True, "program": {"$in": [None, ""]}}, {"_id": 0}) \

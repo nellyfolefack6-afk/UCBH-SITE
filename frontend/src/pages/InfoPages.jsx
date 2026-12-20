@@ -108,13 +108,14 @@ export function FaqPage() {
 
 export function JobsPage() {
   const { tr, pick } = useLang();
-  const { data: jobs = [], isLoading } = useQuery({ queryKey: ["jobs"], queryFn: async () => (await api.get("/jobs")).data });
+  const { data: jobs = [], isLoading, isError: jobsOffline } = useQuery({ queryKey: ["jobs"], queryFn: async () => (await api.get("/jobs")).data });
   const kind = { emploi: tr("Emploi", "Job"), etudiant: tr("Emploi étudiant", "Student job"), benevolat: tr("Bénévolat", "Volunteer"), stage: tr("Stage", "Internship"), consultant: tr("Consultant·e", "Consultant") };
   return (
     <>
       <PageHero eyebrow={tr("Emplois", "Careers")} title={tr("Rejoindre l'équipe UCBH", "Join the UCBH team")}
         text={tr("Emplois, emplois étudiants, stages et bénévolat : contribuez à une mission qui a du sens.", "Jobs, student jobs, internships and volunteering: contribute to a meaningful mission.")} />
       <section className="container-x py-20 max-w-4xl">
+        {jobsOffline && <p className="mb-6 rounded-xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-900" data-testid="jobs-offline-notice">{tr("La liste des offres est momentanément indisponible. Écrivez-nous à ucbh.equipe@gmail.com pour connaître les postes ouverts.", "The list of openings is temporarily unavailable. Write to ucbh.equipe@gmail.com to learn about open positions.")}</p>}
         {!isLoading && jobs.length > 0 && (
           <div className="space-y-5 mb-14">
             {jobs.map((j) => (
