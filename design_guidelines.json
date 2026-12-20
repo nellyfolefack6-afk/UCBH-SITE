@@ -1,0 +1,271 @@
+{
+  "project_name": "UCBH London Ontario (Unité Communautaire pour le Bien-être Holistique)",
+  "motto": "Brisé mais pas perdu",
+  "design_vision": "Fusion of warm empathetic Franco-Ontarian community warmth with crisp architectural Swiss clarity. High dignity, non-judgmental, hyper-accessible for mobile & elders, distinct service identity via established chromatic anchors.",
+  "theme": "light_warm_sand",
+  "typography": {
+    "font_pairing_archetype": "Warm Humanist Editorial + Structured Legible Mono/Sans",
+    "primary_headline_font": "Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    "editorial_serif_font": "Merriweather, 'Playfair Display', Georgia, serif",
+    "body_font": "Plus Jakarta Sans, 'DM Sans', -apple-system, sans-serif",
+    "code_and_meta_font": "JetBrains Mono, Menlo, monospace",
+    "heading_hierarchy": {
+      "hero_h1": "text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]",
+      "section_h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-snug",
+      "subsection_h3": "text-xl sm:text-2xl font-semibold tracking-tight",
+      "card_h4": "text-lg sm:text-xl font-semibold",
+      "body": "text-base leading-relaxed text-slate-700",
+      "eyebrow_badge": "text-xs font-bold uppercase tracking-[0.2em] px-3 py-1 rounded-full",
+      "subheading_rule": "The jump between heading and its subtitle must not exceed 2 Tailwind steps. For H1 text-5xl/6xl, use subtitle text-lg/xl with leading-relaxed."
+    }
+  },
+  "color_system": {
+    "base_palette": {
+      "background": "#FAF9F5",
+      "background_card": "#FFFFFF",
+      "foreground": "#1E293B",
+      "muted": "#F1F5F9",
+      "muted_foreground": "#64748B",
+      "border": "#E2E8F0",
+      "primary_navy": "#1B2A4A",
+      "primary_navy_hover": "#0F1A30",
+      "gold_accent": "#E5A93C",
+      "warm_sand": "#F7F5EE"
+    },
+    "service_color_tokens": {
+      "parentalis": {
+        "id": "parentalis",
+        "name_fr": "PARENTALIS",
+        "name_en": "PARENTALIS Family Support",
+        "color_role": "pink",
+        "hex_primary": "#E11D74",
+        "hex_light": "#FFF1F5",
+        "hex_border": "#FDA4AF",
+        "hex_text": "#BE123C",
+        "badge_class": "bg-rose-50 text-rose-700 border border-rose-200",
+        "active_border_class": "border-rose-400 hover:border-rose-500",
+        "accent_gradient": "from-rose-500 to-pink-600"
+      },
+      "permanence": {
+        "id": "permanence",
+        "name_fr": "Permanence sociale et juridique",
+        "name_en": "Social & Legal Walk-in Clinic",
+        "color_role": "violet",
+        "hex_primary": "#7C3AED",
+        "hex_light": "#F5F3FF",
+        "hex_border": "#DDD6FE",
+        "hex_text": "#6D28D9",
+        "badge_class": "bg-purple-50 text-purple-700 border border-purple-200",
+        "active_border_class": "border-purple-400 hover:border-purple-500",
+        "accent_gradient": "from-purple-600 to-violet-700"
+      },
+      "dici_ailleurs": {
+        "id": "dici_ailleurs",
+        "name_fr": "D'ici & D'Ailleurs",
+        "subprograms_fr": "Café des Générations & Jardin M.A.Y.A",
+        "name_en": "From Here & Abroad",
+        "subprograms_en": "Generations Café & M.A.Y.A Community Garden",
+        "color_role": "green",
+        "hex_primary": "#15803D",
+        "hex_light": "#F0FDF4",
+        "hex_border": "#BBF7D0",
+        "hex_text": "#166534",
+        "badge_class": "bg-emerald-50 text-emerald-800 border border-emerald-200",
+        "active_border_class": "border-emerald-400 hover:border-emerald-500",
+        "accent_gradient": "from-emerald-600 to-green-700"
+      },
+      "tremplin": {
+        "id": "tremplin",
+        "name_fr": "Tremplin (Employabilité & Métiers)",
+        "name_en": "Tremplin (Employment & Trades)",
+        "color_role": "orange",
+        "hex_primary": "#EA580C",
+        "hex_light": "#FFF7ED",
+        "hex_border": "#FED7AA",
+        "hex_text": "#C2410C",
+        "badge_class": "bg-amber-50 text-amber-800 border border-amber-200",
+        "active_border_class": "border-amber-400 hover:border-amber-500",
+        "accent_gradient": "from-amber-600 to-orange-600"
+      },
+      "silfa": {
+        "id": "silfa",
+        "name_fr": "SILFA (Intégration & Alphabétisation)",
+        "name_en": "SILFA (Integration & Literacy)",
+        "color_role": "blue",
+        "hex_primary": "#0284C7",
+        "hex_light": "#F0F9FF",
+        "hex_border": "#BAE6FD",
+        "hex_text": "#0369A1",
+        "badge_class": "bg-sky-50 text-sky-800 border border-sky-200",
+        "active_border_class": "border-sky-400 hover:border-sky-500",
+        "accent_gradient": "from-sky-600 to-blue-700"
+      },
+      "clic_et_vie": {
+        "id": "clic_et_vie",
+        "name_fr": "Clic & Vie (Inclusion numérique)",
+        "name_en": "Clic & Vie (Digital Literacy)",
+        "color_role": "teal",
+        "hex_primary": "#0D9488",
+        "hex_light": "#F0FDFA",
+        "hex_border": "#99F6E4",
+        "hex_text": "#0F766E",
+        "badge_class": "bg-teal-50 text-teal-800 border border-teal-200",
+        "active_border_class": "border-teal-400 hover:border-teal-500",
+        "accent_gradient": "from-teal-600 to-cyan-700"
+      }
+    }
+  },
+  "layout_and_grids": {
+    "spacing_scale": "p-4, p-6, p-8, p-12, p-16, p-20, p-24 with generous negative space (min 2x standard)",
+    "container_max_w": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "card_padding_rule": "Every bordered container must have p-6 or p-8 to prevent edge collisions.",
+    "bento_tetris_hero": "grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8",
+    "needs_picker_grid": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5",
+    "services_overview_grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6",
+    "admin_dashboard_layout": "Sidebar navigation (w-64 fixed or desktop-docked) + top header with Clerk auth state + scrollable main content area (p-6 lg:p-8)"
+  },
+  "curated_image_assets": {
+    "hero_family_welcome": {
+      "url": "https://images.unsplash.com/photo-1596510914965-9ae08acae566?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwxfHxkaXZlcnNlJTIwZmFtaWx5JTIwY29tbXVuaXR5JTIwc21pbGluZ3xlbnwwfHx8fDE3OTc2ODUzODh8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Diverse smiling family outdoors with newborn, radiating hope and warm welcoming care in London Ontario",
+      "placement": "Home Hero section & PARENTALIS main banner"
+    },
+    "community_garden_maya": {
+      "url": "https://images.pexels.com/photos/34300364/pexels-photo-34300364.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Close-up of caring hands planting seedlings in fresh soil, symbolizing Jardin M.A.Y.A and rebirth",
+      "placement": "D'ici & D'Ailleurs page & Jardin M.A.Y.A card"
+    },
+    "cafe_des_generations": {
+      "url": "https://images.unsplash.com/photo-1764173039543-f9f197744e1b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwyfHxzZW5pb3JzJTIwY29tbXVuaXR5JTIwY2FmZSUyMHRhbGtpbmd8ZW58MHx8fHwxNzk3Njg1Mzg4fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Seniors and community members laughing and conversing over warm coffee in an intergenerational cafe",
+      "placement": "Café des Générations section and Community impact gallery"
+    },
+    "intergenerational_sapling": {
+      "url": "https://images.pexels.com/photos/38987408/pexels-photo-38987408.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Child and adult hands holding a young tree sapling together, representing 'Brisé mais pas perdu'",
+      "placement": "Qui sommes-nous / Values / CAP 5-step journey"
+    },
+    "newcomers_community_gathering": {
+      "url": "https://images.pexels.com/photos/8914047/pexels-photo-8914047.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Joyful intergenerational community picnic in nature with warmth and unity",
+      "placement": "Events & Workshops registration header"
+    }
+  },
+  "key_components_and_patterns": {
+    "header_navigation": {
+      "component": "Navbar.js",
+      "style": "sticky top-0 z-50 backdrop-blur-xl bg-white/90 border-b border-slate-200/80 shadow-xs",
+      "elements": [
+        "Brand Logo UCBH with badge 'Brisé mais pas perdu'",
+        "Desktop Links: Accueil, Services (mega-dropdown or direct grid), Ateliers, Événements, Qui sommes-nous, Faire un don, Contact",
+        "Language Toggle (FR | EN pill with smooth active indicator)",
+        "Emergency/Urgent Help pill button linking to Permanence Sociale or Nous Joindre",
+        "Admin Portal button for staff (Clerk sign-in link)"
+      ],
+      "rule": "Never transparent over hero. Always maintain high contrast AA compliance."
+    },
+    "situation_picker": {
+      "component": "NeedsPicker.js",
+      "title_fr": "Quel est votre besoin aujourd'hui ?",
+      "title_en": "What support do you need today?",
+      "subtitle_fr": "Choisissez votre situation en toute confiance. Nous vous orientons immédiatement vers l'équipe adaptée.",
+      "subtitle_en": "Select your situation with total confidence. We will direct you straight to the right team.",
+      "tiles": [
+        {
+          "key": "famille",
+          "label_fr": "Soutien parental & éducation des enfants",
+          "label_en": "Parental support & child education",
+          "service_id": "parentalis",
+          "route": "/services/parentalis",
+          "accent": "rose"
+        },
+        {
+          "key": "droits_logement",
+          "label_fr": "Urgence sociale, aide juridique ou logement",
+          "label_en": "Social emergency, legal clinic or housing help",
+          "service_id": "permanence",
+          "route": "/services/permanence",
+          "accent": "purple"
+        },
+        {
+          "key": "nouveaux_arrivants",
+          "label_fr": "Arrivée au Canada, isolement, partage & jardin",
+          "label_en": "Newcomer settlement, connection & community garden",
+          "service_id": "dici-ailleurs",
+          "route": "/services/dici-ailleurs",
+          "accent": "emerald"
+        },
+        {
+          "key": "emploi",
+          "label_fr": "Recherche d'emploi, CV & reconversion",
+          "label_en": "Job search, French resume & vocational pathways",
+          "service_id": "tremplin",
+          "route": "/services/tremplin",
+          "accent": "amber"
+        },
+        {
+          "key": "langue",
+          "label_fr": "Apprendre le français ou anglais de base (SILFA)",
+          "label_en": "Language learning & functional literacy",
+          "service_id": "silfa",
+          "route": "/services/silfa",
+          "accent": "sky"
+        },
+        {
+          "key": "fiscal_numerique",
+          "label_fr": "Comptoir fiscal & aide numérique (Clic & Vie)",
+          "label_en": "Free tax clinic & digital literacy coaching",
+          "service_id": "clic-et-vie",
+          "route": "/services/clic-et-vie",
+          "accent": "teal"
+        }
+      ]
+    },
+    "cap_journey_5_steps": {
+      "component": "CapJourney.js",
+      "concept": "Le parcours C.A.P (Cheminement d'Autonomisation Personnalisé)",
+      "steps": [
+        {"num": "01", "fr": "Accueil & Écoute inconditionnelle", "en": "Warm & Confidential Intake"},
+        {"num": "02", "fr": "Bilan Holistique 360°", "en": "360° Holistic Assessment"},
+        {"num": "03", "fr": "Plan d'Action Co-construit", "en": "Co-designed Action Plan"},
+        {"num": "04", "fr": "Ateliers & Mentorat Communautaire", "en": "Workshops & Peer Mentorship"},
+        {"num": "05", "fr": "Autonomie durable & Célébration", "en": "Sustainable Autonomy & Celebration"}
+      ]
+    },
+    "donation_system": {
+      "component": "DonationPicker.js",
+      "presets": [25, 50, 100, 250],
+      "frequency_toggle": ["one_time", "monthly"],
+      "impact_notes_fr": {
+        "25": "Offre un kit de rentrée et du matériel d'atelier pour un enfant",
+        "50": "Finance une consultation juridique individuelle bénévole",
+        "100": "Permet à 5 personnes aînées de participer au Café des Générations",
+        "250": "Soutient un accompagnement d'employabilité complet Tremplin"
+      },
+      "cta_text_fr": "Procéder au don sécurisé (Stripe)",
+      "cta_text_en": "Proceed to secure donation (Stripe)"
+    },
+    "staff_admin_dashboard": {
+      "component": "AdminDashboard.js",
+      "auth_guard": "Clerk authentication wrapper or dev token bypass",
+      "sections": [
+        "Vue globale & Statistiques d'impact (Demandes en attente, Ateliers complets, Bénévoles)",
+        "Tableau des demandes citoyennes (Colonnes: Date, Nom, Service, Statut [Nouveau / En cours / Traité], Note interne éditable)",
+        "Gestionnaire Ateliers & Inscriptions (CRUD FR/EN, dates, jauges max)",
+        "Gestionnaire Événements & Actualités",
+        "Gestionnaire Offres d'emploi & Bénévolat",
+        "Rapport d'Audit & Export CSV pour bailleurs de fonds ontariens"
+      ],
+      "design_style": "High-density functional architecture, 1px subtle slate borders, status pill badges with distinct tint."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Implement bilingual state using React context or high-performance translation dictionary (FR as default, EN toggleable anytime).",
+    "Preserve the dedicated color codes exactly for the 5 services (+ Clic & Vie teal): PARENTALIS = Rose/Pink, Permanence = Violet/Purple, D'ici & D'Ailleurs = Emerald/Green, Tremplin = Amber/Orange, SILFA = Sky/Blue.",
+    "Do NOT use generic placeholder text; provide rich realistic French & English content grounded in London, Ontario (Middlesex, Thames Valley, francophone community).",
+    "Include data-testid on every button, interactive tab, input, status dropdown, language switch, and form submission trigger (e.g. data-testid='lang-toggle-en', data-testid='service-card-parentalis', data-testid='donation-preset-50').",
+    "Use Sonner for toast confirmations on workshop registration, contact forms, and admin note saves.",
+    "Include the 6 workshops: Comptoir fiscal bénévole, Atelier CV & Entrevue, Café numérique pour aînés, Cuisine interculturelle & M.A.Y.A, Cercle des parents, Droits des locataires en Ontario.",
+    "Build the multi-page client-side router with React Router DOM (/services/:id, /ateliers, /evenements, /qui-sommes-nous, /don, /contact, /admin)."
+  ]
+}

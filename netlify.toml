@@ -1,0 +1,25 @@
+[build]
+  base = "frontend"
+  command = "yarn install --frozen-lockfile && yarn build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# API et connexion : Netlify relaie /api/* vers le serveur Cloud Run (même domaine, pas de CORS).
+# Remplacer l'adresse ci-dessous par celle de votre service Cloud Run.
+[[redirects]]
+  from = "/api/*"
+  to = "https://VOTRE-SERVICE-CLOUD-RUN.a.run.app/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
