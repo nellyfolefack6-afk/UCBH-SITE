@@ -5,7 +5,8 @@ export const CENTRALE_URL = (process.env.REACT_APP_CENTRALE_URL || "").replace(/
 
 const TYPE_MAP = { appointment: "rendez_vous", registration: "inscription", volunteer: "benevolat", partner: "partenariat",
   declic: "inscription", jeex: "accompagnement", relais: "accompagnement" };
-const SERVICE_PROGRAM = { parentalis: "PAR", prevention: "DEP", passerelle: "TREM", silfa: "SILFA" };
+const SERVICE_PROGRAM = { parentalis: "PAR", prevention: "DEP", passerelle: "TREM", silfa: "SILFA", "clic-et-vie": "CLICVIE" };
+const TYPE_PROGRAM = { declic: "DECLIC", jeex: "JEEX", relais: "RELAIS" };
 const SERVICE_NAME = { sias: "SIAS", parentalis: "PARENTALIS", prevention: "Prévention sociale et juridique", "dici-ailleurs": "D'ici & D'Ailleurs",
   passerelle: "PASSERELLE", silfa: "SILFA", "clic-et-vie": "Clic & Vie" };
 const PROGRAM_LABEL = { declic: "DÉCLIC (TEVA)", jeex: "JEEX (TEVA)", relais: "RELAIS (TEVA)" };
@@ -21,7 +22,7 @@ export function splitName(full) {
 
 export function toCentrale(p, ctx = {}) {
   const [first_name, last_name] = splitName(p.name);
-  const program = ["declic", "jeex", "relais"].includes(p.type) ? "TEVA" : SERVICE_PROGRAM[p.service] || "";
+  const program = TYPE_PROGRAM[p.type] || SERVICE_PROGRAM[p.service] || "";
   const lines = [];
   if (PROGRAM_LABEL[p.type]) lines.push(`Programme : ${PROGRAM_LABEL[p.type]}`);
   if (ctx.workshopTitle) lines.push(`Atelier : ${ctx.workshopTitle}`);
@@ -32,7 +33,8 @@ export function toCentrale(p, ctx = {}) {
   return { type: TYPE_MAP[p.type], lang: p.lang, first_name: first_name.slice(0, 80), last_name: last_name.slice(0, 80),
     email: p.email || "", phone: (p.phone || "").slice(0, 30),
     preferred_contact: "courriel", organization: p.organization || "", program, preferred_date: ctx.sessionDate || "",
-    message: (message.length >= 5 ? message : `${message} (site)`).slice(0, 4000), urgent: false, anonymous: false, consent: true, website: "" };
+    message: (message.length >= 5 ? message : `${message} (site)`).slice(0, 4000), urgent: false, anonymous: false, consent: true, website: "",
+    ...(ctx.activityId ? { activity_id: ctx.activityId } : {}) };
 }
 
 let tokenAt = 0;
@@ -57,7 +59,7 @@ export async function submitRequest(payload, ctx) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw Object.assign(new Error(data.detail || "Erreur"), { response: { status: res.status, data } });
-  return { ...data, waitlisted: false };
+  return { ...data, waitlisted: !!data.waitlisted };
 }
 
 export async function formsAvailable() {
@@ -67,4 +69,14 @@ export async function formsAvailable() {
   } catch {
     return false;
   }
+}
+
+// DÉCLIC sessions: from La Centrale's public activities when connected, else from this site's server.
+export async function declicSessions() {
+  if (!CENTRALE_URL) return (await api.get("/programs/declic/sessions")).data;
+  const res = await fetch(`${CENTRALE_URL}/api/public/activities?program=DECLIC`);
+  const rows = res.ok ? await res.json() : [];
+  if (!Array.isArray(rows)) return [];
+  return rows.map((a) => ({ id: a.id, starts_at: a.start, location_fr: a.location, location_en: a.location,
+    ...(a.seats_left === null ? {} : { seats_left: a.seats_left }), centrale: true }));
 }

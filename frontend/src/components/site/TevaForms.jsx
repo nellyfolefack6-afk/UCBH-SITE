@@ -2,8 +2,8 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "react-router-dom";
 import { ShieldCheck } from "lucide-react";
-import { api, errorMessage } from "../../lib/api";
-import { submitRequest } from "../../lib/centrale";
+import { errorMessage } from "../../lib/api";
+import { submitRequest, declicSessions } from "../../lib/centrale";
 import { useLang, formatDate } from "../../lib/i18n";
 import { Field, TextInput, TextArea, SelectInput, SuccessCard, SubmitButton, ConsentBox } from "./RequestForm";
 import { RELAIS } from "../../content/teva";
@@ -46,12 +46,12 @@ export function DeclicForm() {
   const { tr, lang, pick } = useLang();
   const [form, set, reset] = useForm({ name: "", email: "", phone: "", child_name: "", grade: "", availability: "", message: "", session_id: "" });
   const [st, submit, again] = useSubmit("declic");
-  const { data: sessions = [] } = useQuery({ queryKey: ["declic-sessions"], queryFn: () => api.get("/programs/declic/sessions").then((r) => r.data) });
+  const { data: sessions = [] } = useQuery({ queryKey: ["declic-sessions"], queryFn: declicSessions });
   const cur = sessions.find((x) => x.id === form.session_id);
   if (st.done === "waitlist") return <SuccessCard title={tr("Liste d'attente", "Waiting list")} text={tr("Cette séance est complète. Votre enfant est sur la liste d'attente ; le SIAS vous écrira dès qu'une place se libère.", "This session is full. Your child is on the waiting list; SIAS will write to you as soon as a seat frees up.")} onReset={() => { reset(); again(); }} testId="declic-waitlist" />;
   if (st.done) { const [t1, t2] = success(tr); return <SuccessCard title={t1} text={t2} onReset={() => { reset(); again(); }} testId="declic-success" />; }
   return (
-    <form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); submit(form, cur ? { sessionLabel: `${formatDate(cur.starts_at, "fr")} · ${cur.location_fr || ""}`, sessionDate: cur.starts_at.slice(0, 16) } : {}); }} data-testid="declic-form">
+    <form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); submit(cur?.centrale ? { ...form, session_id: "" } : form, cur ? { sessionLabel: `${formatDate(cur.starts_at, "fr")} · ${cur.location_fr || ""}`, sessionDate: cur.starts_at.slice(0, 16), activityId: cur.centrale ? cur.id : undefined } : {}); }} data-testid="declic-form">
       <Field label={tr("Nom du parent ou tuteur", "Parent or guardian name")} required><TextInput required minLength={2} value={form.name} onChange={set("name")} data-testid="declic-name-input" /></Field>
       <Contact form={form} set={set} tr={tr} prefix="declic" />
       <div className="grid gap-4 sm:grid-cols-2">
